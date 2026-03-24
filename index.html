@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Critical Error</title>
+
+<style>
+body {
+    background: black;
+    color: lime;
+    font-family: monospace;
+    font-size: 18px;
+    padding: 20px;
+    overflow: hidden;
+    animation: flash 0.3s infinite;
+}
+
+@keyframes flash {
+    50% { background: #200000; }
+}
+
+#cursor {
+    display: inline-block;
+    width: 10px;
+    background: lime;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { background: transparent; }
+}
+
+#escape {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: black;
+    color: red;
+    border: 1px solid red;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div><span id="cursor"></span>
+
+<button id="escape" onclick="stopTroll()">Thoát 😭</button>
+
+<audio id="beep" autoplay loop>
+  <source src="https://www.soundjay.com/button/beep-07.wav" type="audio/wav">
+</audio>
+
+<script>
+let lines = [
+"[SYSTEM] Initializing...",
+"[SYSTEM] Connecting to device...",
+"[ACCESS] Granted ✔",
+"[SCAN] Scanning files...",
+"[WARNING] Suspicious activity detected ⚠",
+"[VIRUS] Trojan.Injector found!",
+"[ACTION] Encrypting drive C: ...",
+"[UPLOAD] Sending personal data...",
+"[ERROR] Firewall bypassed!",
+"",
+"💀 SYSTEM LOCKED 💀",
+"All your files are being encrypted...",
+"",
+"😂 Troll thôi! Không có gì đâu!"
+];
+
+let i = 0, j = 0;
+let speed = 25;
+let textDiv = document.getElementById("text");
+
+function typeEffect() {
+    if(i < lines.length) {
+        if(j < lines[i].length) {
+            textDiv.innerHTML += lines[i].charAt(j);
+            j++;
+            setTimeout(typeEffect, speed);
+        } else {
+            textDiv.innerHTML += "<br>";
+            i++;
+            j = 0;
+            setTimeout(typeEffect, 200);
+        }
+    } else {
+        document.getElementById("escape").style.display = "block";
+    }
+}
+
+typeEffect();
+
+// Chặn thoát (nhẹ thôi 😏)
+window.onbeforeunload = function() {
+    return "Bạn không thể thoát 😈";
+};
+
+// Hàm thoát
+function stopTroll() {
+    document.body.style.animation = "none";
+    document.body.style.background = "black";
+    document.getElementById("beep").pause();
+    textDiv.innerHTML += "<br><br>👉 Đã thoát thành công!";
+    window.onbeforeunload = null;
+}
+</script>
+
+</body>
+</html>
